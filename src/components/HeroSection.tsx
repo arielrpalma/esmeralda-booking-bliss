@@ -43,7 +43,7 @@ const HeroSection = () => {
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-semibold text-white leading-tight mb-5 [text-shadow:0_2px_18px_rgba(0,0,0,0.55)]">
               Llegá <span className="italic font-light">cuando</span> quieras.
               <span className="block mt-3 text-lg md:text-2xl lg:text-3xl font-body font-light text-white/90 tracking-wide">
-                Hotel y apart en Marcos Juárez: departamentos por día
+                Apart en Marcos Juárez · Departamentos temporarios por día
               </span>
 
             </h1>
@@ -80,7 +80,7 @@ const HeroSection = () => {
           >
             <img
               src="/images/cuadro.webp"
-              alt="Mejor Puntuado - Booking, Airbnb, Agoda, Google Hotel"
+              alt="Mejor Puntuado - Booking, Airbnb, Agoda, Google"
               className="w-48 lg:w-60 drop-shadow-2xl"
             />
           </motion.div>

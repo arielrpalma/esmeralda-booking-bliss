@@ -21,7 +21,7 @@ const heroItem: GalleryItem = {
 
 const tallItem: GalleryItem = {
   src: "/images/gallery5.webp",
-  alt: "Dormitorio principal con cama king del apart hotel en Marcos Juárez",
+  alt: "Dormitorio principal con cama king del apart en Marcos Juárez",
   eyebrow: "Suite",
   caption: "Dormitorio Master",
 };
