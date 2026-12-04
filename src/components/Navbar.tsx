@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import HolidayGarland, { HolidayBow } from "@/components/holiday/HolidayGarland";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -30,8 +31,10 @@ const Navbar = () => {
           : "bg-transparent py-5"
       }`}
     >
+      <HolidayGarland className={`absolute top-0 left-0 transition-opacity duration-500 ${scrolled ? "opacity-0" : "opacity-90"}`} />
       <div className="container mx-auto flex items-center justify-between px-6">
-        <a href="/#hero" className="flex items-center gap-3">
+        <a href="/#hero" className="relative flex items-center gap-3">
+          <HolidayBow className="absolute -top-3 -left-3 w-6 h-5" />
           <img src="/images/esmeralda-logo-new.png" alt="Esmeralda Apart" className="h-10 w-auto" style={{ filter: 'brightness(0) invert(1)' }} />
         </a>
 

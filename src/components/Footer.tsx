@@ -5,6 +5,7 @@ import { clusters } from "@/content/hub";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 import { trackWhatsAppClick } from "@/lib/analytics";
+import HolidayGarland from "@/components/holiday/HolidayGarland";
 
 const guideLinks = [
   { label: "Todas las guías", href: "/guias" },
@@ -15,7 +16,8 @@ const guideLinks = [
 
 const Footer = () => {
   return (
-    <footer className="bg-section-dark py-16">
+    <footer className="relative bg-section-dark py-16">
+      <HolidayGarland className="absolute top-0 left-0 opacity-80" />
       <div className="container mx-auto px-6">
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-10">
