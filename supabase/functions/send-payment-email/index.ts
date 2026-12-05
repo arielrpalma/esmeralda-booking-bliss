@@ -73,10 +73,11 @@ Deno.serve(async (req) => {
       subject: 'Pago Exitoso Esmeralda Apart',
       text,
       html,
-    }).then((info: unknown) => {
-      console.log('Email sent', info);
+    }).then(() => {
+      // Do not log the send result: it contains recipient email addresses
+      console.log('Email sent');
     }).catch((e: unknown) => {
-      console.error('SMTP send failed', e);
+      console.error('SMTP send failed', e instanceof Error ? e.message : 'unknown error');
     });
 
     // @ts-ignore EdgeRuntime is provided by Supabase Edge Functions runtime
