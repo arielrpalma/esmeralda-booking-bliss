@@ -1,7 +1,33 @@
 import { motion } from "framer-motion";
-import { ChevronDown, KeyRound, Clock, MapPin, MessageCircle } from "lucide-react";
+import { ChevronDown, KeyRound, Clock, MapPin } from "lucide-react";
+import { useEffect, useState } from "react";
+import { HolidayGreeting } from "@/components/holiday/HolidayGarland";
+
+// Background slideshow images (first one is the LCP image).
+const SLIDES = [
+  "/images/hero.webp",
+  "/images/gallery1.webp",
+  "/images/gallery5.webp",
+  "/images/gallery4.webp",
+  "/images/gallery3.webp",
+  "/images/gallery6.webp",
+  "/images/gallery2.webp",
+];
 
 const HeroSection = () => {
+  const [slide, setSlide] = useState(0);
+  const [loaded, setLoaded] = useState(1);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setSlide((s) => (s + 1) % SLIDES.length);
+      setLoaded((n) => Math.min(SLIDES.length, n + 1));
+    }, 6000);
+    // Preload the next images after first paint
+    const t = setTimeout(() => setLoaded(2), 2000);
+    return () => { clearInterval(id); clearTimeout(t); };
+  }, []);
+
   const scrollToBooking = () => {
     // The booking bar is fixed at the bottom; scroll to top to keep focus on it.
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -9,15 +35,24 @@ const HeroSection = () => {
 
   return (
     <section id="hero" className="relative min-h-screen overflow-hidden">
-      <img
-        src="/images/hero.webp"
-        srcSet="/images/hero-mobile.webp 800w, /images/hero.webp 1800w"
-        sizes="(max-width: 768px) 100vw, 1800px"
-        alt=""
-        aria-hidden="true"
-        {...{ fetchpriority: "high" }}
-        className="absolute inset-0 w-full h-full object-cover"
-      />
+      {SLIDES.map((src, i) =>
+        i === 0 || i <= loaded ? (
+          <img
+            key={src}
+            src={src}
+            srcSet={i === 0 ? "/images/hero-mobile.webp 800w, /images/hero.webp 1800w" : undefined}
+            sizes={i === 0 ? "(max-width: 768px) 100vw, 1800px" : undefined}
+            alt=""
+            aria-hidden="true"
+            {...(i === 0 ? { fetchpriority: "high" } : { loading: "lazy" as const })}
+            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-[1800ms] ease-in-out"
+            style={{
+              opacity: i === slide ? 1 : 0,
+              animation: i === slide ? "hero-kenburns 8s ease-out forwards" : undefined,
+            }}
+          />
+        ) : null
+      )}
       <div
         className="absolute inset-0"
         style={{ background: "var(--hero-overlay)" }}
@@ -34,6 +69,7 @@ const HeroSection = () => {
             transition={{ duration: 1, ease: "easeOut" }}
             className="max-w-2xl text-center lg:text-left"
           >
+            <HolidayGreeting className="mb-5" />
             <div className="w-20 h-[2px] bg-primary mb-6 mx-auto lg:mx-0" />
 
             <p className="text-xs md:text-sm tracking-[0.3em] uppercase text-primary font-body font-semibold mb-4">

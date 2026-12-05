@@ -111,3 +111,9 @@ html {
 #hw-booking-frame {
   min-height: 600px;
 }
+
+/* Holiday twinkle and hero slideshow zoom */
+@keyframes holiday-twinkle { 0%,100% { opacity: 1 } 50% { opacity: 0.35 } }
+.holiday-twinkle { animation: holiday-twinkle 2s ease-in-out infinite; }
+@keyframes hero-kenburns { from { transform: scale(1) } to { transform: scale(1.08) } }
+@media (prefers-reduced-motion: reduce) { .holiday-twinkle { animation: none } }

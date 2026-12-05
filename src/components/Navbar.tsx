@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import HolidayGarland, { HolidayBow } from "@/components/holiday/HolidayGarland";
+import HolidayGarland, { HolidayBow, isHolidaySeason } from "@/components/holiday/HolidayGarland";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -28,7 +28,7 @@ const Navbar = () => {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
           ? "bg-section-dark/95 backdrop-blur-md shadow-lg py-3"
-          : "bg-transparent py-5"
+          : isHolidaySeason() ? "bg-transparent pt-14 pb-4" : "bg-transparent py-5"
       }`}
     >
       <HolidayGarland className={`absolute top-0 left-0 transition-opacity duration-500 ${scrolled ? "opacity-0" : "opacity-90"}`} />
