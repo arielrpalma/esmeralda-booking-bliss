@@ -6,3 +6,5 @@
 - Routes use the lightweight cluster slug list and guide content loads lazily, because guide texts must stay out of the home bundle.
 - Analytics tags (GTM, Meta Pixel) are injected after page load/idle with their queues defined inline, because they must not compete with the booking bar and photos.
 - Site photos are served as WebP from public/images, keeping JPG only for social/schema previews, because mobile downloads must stay small.
+- Mount the accessibility menu once at app level with browser-local preferences and Radix focus management; measure the booking bar and apply visual filters through a noninteractive viewport overlay so fixed controls keep their position.
+- Slideshow timers must respect accessibility motion preferences and the system reduced-motion setting, because disabling CSS animation alone does not stop slide changes.

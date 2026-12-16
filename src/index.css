@@ -117,3 +117,21 @@ html {
 .holiday-twinkle { animation: holiday-twinkle 2s ease-in-out infinite; }
 @keyframes hero-kenburns { from { transform: scale(1) } to { transform: scale(1.08) } }
 @media (prefers-reduced-motion: reduce) { .holiday-twinkle { animation: none } }
+
+/* Accessibility controls stay above the measured booking bar. Filters use a
+   viewport overlay to avoid changing the containing block of fixed controls. */
+.a11y-launcher { bottom: calc(var(--a11y-booking-height, 0px) + 24px + env(safe-area-inset-bottom)); }
+.a11y-color-overlay { display: none; }
+html.a11y-filter .a11y-color-overlay { display: block; position: fixed; inset: 0; pointer-events: none; z-index: 60; backdrop-filter: var(--a11y-filter); }
+html.a11y-text-1 { font-size: 110%; }
+html.a11y-text-2 { font-size: 120%; }
+html.a11y-text-3 { font-size: 130%; }
+html.a11y-dyslexia body, html.a11y-dyslexia body *:not(svg, svg *) { font-family: Verdana, Tahoma, "Trebuchet MS", sans-serif !important; letter-spacing: 0 !important; word-spacing: 0.12em !important; }
+html.a11y-dyslexia :is(p, li, dd, td, label) { line-height: 1.7 !important; }
+html.a11y-color-blind a { text-decoration: underline; text-underline-offset: 0.2em; }
+html.a11y-links a:not([data-a11y-ui] *) { outline: 2px solid currentColor !important; outline-offset: 2px; text-decoration: underline !important; }
+html.a11y-headings :is(h1,h2,h3,h4,h5,h6):not([data-a11y-ui] *) { outline: 3px dashed currentColor !important; outline-offset: 4px; }
+html.a11y-hide-images :is(img,picture,video):not([data-a11y-keep], [src^="data:"]) { visibility: hidden !important; }
+html.a11y-hide-images [style*="background-image"] { background-image: none !important; }
+html.a11y-no-motion { scroll-behavior: auto !important; }
+html.a11y-no-motion *, html.a11y-no-motion *::before, html.a11y-no-motion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

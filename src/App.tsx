@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import { clusterSlugs } from "./content/hub/slugs";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";
+import AccessibilityMenu from "./components/AccessibilityMenu";
 
 // Secondary pages are code-split so the home page ships a small initial bundle.
 const Gracias = lazy(() => import("./pages/Gracias"));
@@ -32,6 +33,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <AccessibilityMenu />
         <RouteErrorBoundary>
         <Suspense fallback={<div className="min-h-screen bg-background" />}>
           <Routes>

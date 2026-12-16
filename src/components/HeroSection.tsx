@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ChevronDown, KeyRound, Clock, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 import { HolidayGreeting } from "@/components/holiday/HolidayGarland";
+import { isMotionStopped } from "@/lib/accessibility";
 
 // Background slideshow images (first one is the LCP image).
 const SLIDES = [
@@ -20,6 +21,7 @@ const HeroSection = () => {
 
   useEffect(() => {
     const id = setInterval(() => {
+      if (isMotionStopped() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       setSlide((s) => (s + 1) % SLIDES.length);
       setLoaded((n) => Math.min(SLIDES.length, n + 1));
     }, 6000);
