@@ -3,5 +3,5 @@
 - [x] Verify the booking footer end to end from the independent site on mobile and desktop.
 - [x] Add and verify the Digicel-style accessibility menu on the Esmeralda site.
 - [x] Connect Multiapart's real booking confirmation to consent-aware Google Ads measurement and verify the browser flow.
-- [ ] Publish the verified measurement, then request final approval to create the approved Google Search campaign at ARS 2,000 per day.
+- [x] Publish the verified measurement, then request final approval to create the approved Google Search campaign at ARS 2,000 per day.
 - [ ] Create the second Lovable project, connect motoviajeros.esmeraldaapart.com.ar, and publish it (blocked by separate project provision, domain DNS confirmation, and explicit publish request).
