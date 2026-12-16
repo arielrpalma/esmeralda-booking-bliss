@@ -4,6 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { DEFAULT_A11Y_PREFS, applyA11yPrefs, collectReadableText, hasActiveA11yPrefs, loadA11yPrefs, saveA11yPrefs, type A11yPrefs } from "@/lib/accessibility";
+import { OPEN_COOKIE_SETTINGS_EVENT } from "@/components/CookieConsent";
 
 function Option({ label, icon: Icon, active, onClick, hint }: { label: string; icon: LucideIcon; active: boolean; onClick: () => void; hint?: string }) {
   return <Button variant={active ? "default" : "outline"} aria-pressed={active} onClick={onClick} className="h-auto min-h-24 flex-col whitespace-normal px-2 py-3 text-center leading-tight [&_svg]:size-6">
@@ -108,6 +109,7 @@ export default function AccessibilityMenu() {
           </div>
           <div className="border-t border-border p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             <Button className="min-h-11 w-full" onClick={() => { stopReading(); setPrefs({ ...DEFAULT_A11Y_PREFS }); }}><RotateCcw aria-hidden="true" />Restablecer</Button>
+            <Button variant="ghost" className="min-h-11 w-full" onClick={() => { setOpen(false); window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT)); }}>Configuración de cookies</Button>
           </div>
         </Dialog.Content>
       </Dialog.Portal>

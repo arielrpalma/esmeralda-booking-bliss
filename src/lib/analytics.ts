@@ -1,9 +1,11 @@
+import { reportBookingConversion } from "@/lib/google-ads";
+
 // Event tracking helpers for GA4 (via GTM dataLayer) + Meta Pixel.
 // All functions are safe to call even if GTM/Pixel are not configured.
 
 declare global {
   interface Window {
-    dataLayer?: Record<string, unknown>[];
+    dataLayer?: unknown[];
     fbq?: (...args: unknown[]) => void;
   }
 }
@@ -53,16 +55,25 @@ export const trackBookingStart = (checkin: string, checkout: string, guests: num
   return id;
 };
 
-export const trackBookingComplete = (value?: number, currency: string = "ARS") => {
-  // De-dup so refreshing /gracias does not fire twice.
-  if (typeof window !== "undefined") {
-    const key = "eap_booking_complete_fired";
-    if (sessionStorage.getItem(key)) return;
-    sessionStorage.setItem(key, "1");
+export const trackBookingComplete = async (confirmationCode: string): Promise<boolean> => {
+  const key = "eap_booking_complete_codes";
+  let fired: string[] = [];
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(key) ?? "[]");
+    if (Array.isArray(saved)) fired = saved.filter((code): code is string => typeof code === "string");
+  } catch {
+    fired = [];
   }
+  if (fired.includes(confirmationCode)) return true;
+
+  // A consent refusal keeps the confirmation pending so a later grant can report it.
+  if (!(await reportBookingConversion())) return false;
+
   const id = eventId();
-  pushDataLayer("booking_complete", { value, currency, event_id: id });
-  fbqTrack("Purchase", { value: value ?? 0, currency, eventID: id });
+  pushDataLayer("booking_complete", { currency: "ARS", event_id: id });
+  fbqTrack("Purchase", { value: 0, currency: "ARS", eventID: id });
+  sessionStorage.setItem(key, JSON.stringify([...fired, confirmationCode].slice(-20)));
+  return true;
 };
 
 export const trackViewSection = (section: string) => {

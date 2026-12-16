@@ -8,9 +8,11 @@ import Index from "./pages/Index";
 import { clusterSlugs } from "./content/hub/slugs";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import AccessibilityMenu from "./components/AccessibilityMenu";
+import CookieConsent from "./components/CookieConsent";
 
 // Secondary pages are code-split so the home page ships a small initial bundle.
 const Gracias = lazy(() => import("./pages/Gracias"));
+const Privacidad = lazy(() => import("./pages/Privacidad"));
 const Pago = lazy(() => import("./pages/Pago"));
 const PagoStatus = lazy(() => import("./pages/PagoStatus"));
 const Blog = lazy(() => import("./pages/Blog"));
@@ -34,11 +36,13 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AccessibilityMenu />
+        <CookieConsent />
         <RouteErrorBoundary>
         <Suspense fallback={<div className="min-h-screen bg-background" />}>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/gracias" element={<Gracias />} />
+            <Route path="/privacidad" element={<Privacidad />} />
             <Route path="/posnet" element={<Pago />} />
             <Route path="/posnet2" element={<Pago hasAdminFee={false} />} />
             <Route path="/pago/success" element={<PagoStatus status="success" />} />

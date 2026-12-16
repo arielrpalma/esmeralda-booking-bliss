@@ -6,6 +6,8 @@ import { Helmet } from "react-helmet-async";
 
 import { trackBookingComplete } from "@/lib/analytics";
 import { whatsappLink } from "@/lib/whatsapp";
+import { clearBookingConfirmation, readBookingConfirmation } from "@/lib/booking-confirmation";
+import { onConsentChange } from "@/lib/consent";
 
 
 const Gracias = () => {
@@ -13,9 +15,26 @@ const Gracias = () => {
   const [countdown, setCountdown] = useState(10);
 
   useEffect(() => {
-    // Fire conversion once per session.
-    trackBookingComplete();
+    let active = true;
+    let running = false;
+    const report = async () => {
+      if (running) return;
+      const confirmation = readBookingConfirmation();
+      if (!confirmation) return;
+      running = true;
+      const reported = await trackBookingComplete(confirmation.code);
+      if (active && reported) clearBookingConfirmation(confirmation.code);
+      running = false;
+    };
+    void report();
+    const unsubscribe = onConsentChange(() => { void report(); });
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, []);
 
+  useEffect(() => {
     const timer = setInterval(() => {
       setCountdown((prev) => {
         if (prev <= 1) {

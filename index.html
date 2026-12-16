@@ -1,6 +1,46 @@
 <!doctype html>
 <html lang="es">
   <head>
+    <script>
+      window.consentAskEverywhere = false;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      var outsideConsentRegions = window.consentAskEverywhere === true ? "denied" : "granted";
+      gtag("consent", "default", {
+        analytics_storage: outsideConsentRegions,
+        ad_storage: outsideConsentRegions,
+        ad_user_data: outsideConsentRegions,
+        ad_personalization: outsideConsentRegions,
+      });
+      gtag("consent", "default", {
+        analytics_storage: "denied",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        wait_for_update: 500,
+        region: "AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH,RE,GP,MQ,GF,YT,MF,AX,CA-QC".split(","),
+      });
+      (function () {
+        var signals = {
+          analytics: ["analytics_storage"],
+          advertising: ["ad_storage", "ad_user_data", "ad_personalization"],
+        };
+        for (var purpose in signals) {
+          var choice = null;
+          try {
+            var saved = JSON.parse(localStorage.getItem("cookie_consent_" + purpose) || "null");
+            if (saved && (saved.choice === "denied" || (saved.choice === "granted" && Date.now() - saved.at < 365 * 86400000))) {
+              choice = saved.choice;
+            }
+          } catch (e) {}
+          if (navigator.globalPrivacyControl === true) choice = "denied";
+          if (!choice) continue;
+          var update = {};
+          signals[purpose].forEach(function (signal) { update[signal] = choice; });
+          gtag("consent", "update", update);
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="google-site-verification" content="rxbGxOE9fdyGXZi3wtXYDp_bqcZUD0F4U29imJWHr6A" />
@@ -166,42 +206,11 @@
     </script>
 
 
-    <!-- Meta Pixel Code -->
-    <script>
-      // Load analytics tags after the page has painted, so they do not compete with booking and photos.
-      window.__deferTag=function(fn){var run=function(){('requestIdleCallback' in window)?requestIdleCallback(fn,{timeout:3000}):setTimeout(fn,1500)};document.readyState==='complete'?run():addEventListener('load',run,{once:true})};
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];f.__deferTag(function(){t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)})}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1006717451743020');
-      fbq('track', 'PageView');
-    </script>
-    <!-- End Meta Pixel Code -->
-
-    <!-- Google Tag Manager (manages GA4 G-GHTDM4JGNB and Meta Pixel triggers) -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;w.__deferTag(function(){f.parentNode.insertBefore(j,f)});
-      })(window,document,'script','dataLayer','GTM-P3RXC3J9');
-    </script>
-    <!-- End Google Tag Manager -->
+    <!-- Analytics and advertising tags load after consent from src/lib/tracking-init.ts. -->
 
   </head>
 
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3RXC3J9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    <!-- Meta Pixel noscript fallback -->
-    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1006717451743020&ev=PageView&noscript=1" alt="" /></noscript>
     <div id="root"></div>
 
     <script type="module" src="/src/main.tsx"></script>

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { whatsappLink } from "@/lib/whatsapp";
+import { saveBookingConfirmation } from "@/lib/booking-confirmation";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 // If the vendor widget is not ready after this delay, show a WhatsApp fallback.
@@ -25,6 +27,7 @@ const MULTIAPART_SCRIPT = "https://app.multiapart.com/embed.js";
 
 const FloatingBookingBar = ({ onHeightChange }: { onHeightChange?: (height: number) => void }) => {
   const ref = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
   const [ready, setReady] = useState(
     () => typeof customElements !== "undefined" && !!customElements.get("hotel-booking"),
   );
@@ -66,6 +69,21 @@ const FloatingBookingBar = ({ onHeightChange }: { onHeightChange?: (height: numb
       window.removeEventListener("motoviajeros:open-booking", openBooking);
     };
   }, []);
+
+  // Count only the vendor's real confirmation, never a direct visit to /gracias.
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== "https://app.multiapart.com") return;
+      const frames = ref.current?.querySelector("hotel-booking")?.shadowRoot?.querySelectorAll("iframe");
+      if (!frames || !Array.from(frames).some((frame) => frame.contentWindow === event.source)) return;
+      const data = event.data as { type?: unknown; payload?: { code?: unknown } };
+      if (data?.type !== "booking:confirmed" || typeof data.payload?.code !== "string" || !data.payload.code.trim()) return;
+      saveBookingConfirmation(data.payload.code);
+      navigate("/gracias");
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [navigate]);
 
   // Report real bar height so the chat button stays above it
   useEffect(() => {

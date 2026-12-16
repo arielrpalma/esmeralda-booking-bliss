@@ -4,7 +4,8 @@
 - Handle the Motoviajeros booking event in the shared booking bar by activating the vendor's date field after widget readiness and the originating click, because CTAs must use the same reservation flow without duplicate popups.
 - Load secondary routes with React.lazy and start Multiapart vendor scripts from index.html, because the home page and booking bar must stay fast on mobile.
 - Routes use the lightweight cluster slug list and guide content loads lazily, because guide texts must stay out of the home bundle.
-- Analytics tags (GTM, Meta Pixel) are injected after page load/idle with their queues defined inline, because they must not compete with the booking bar and photos.
+- Analytics and advertising tags (GTM, Meta Pixel, Google Ads) load after page load/idle through the shared consent module, because regional choices must control tracking without delaying booking or photos.
+- Count web bookings only from Multiapart's verified `booking:confirmed` message and keep guest fields and amounts out of conversions, because a direct `/gracias` visit is not proof of a reservation or payment.
 - Site photos are served as WebP from public/images, keeping JPG only for social/schema previews, because mobile downloads must stay small.
 - Mount the accessibility menu once at app level with browser-local preferences and Radix focus management; measure the booking bar and apply visual filters through a noninteractive viewport overlay so fixed controls keep their position.
 - Slideshow timers must respect accessibility motion preferences and the system reduced-motion setting, because disabling CSS animation alone does not stop slide changes.

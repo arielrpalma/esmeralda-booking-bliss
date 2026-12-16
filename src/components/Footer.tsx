@@ -6,6 +6,7 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 import { trackWhatsAppClick } from "@/lib/analytics";
 import HolidayGarland from "@/components/holiday/HolidayGarland";
+import { OPEN_COOKIE_SETTINGS_EVENT } from "@/components/CookieConsent";
 
 const guideLinks = [
   { label: "Todas las guías", href: "/guias" },
@@ -106,7 +107,12 @@ const Footer = () => {
         </nav>
 
         <div className="mt-10 pt-8 border-t border-section-dark-foreground/10 flex flex-col items-center gap-3">
-
+          <div className="flex flex-wrap items-center justify-center gap-4 font-body text-xs">
+            <Link to="/privacidad" className="text-section-dark-foreground/70 hover:text-primary">Privacidad</Link>
+            <button type="button" className="text-section-dark-foreground/70 hover:text-primary" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}>
+              Configuración de cookies
+            </button>
+          </div>
           <p className="font-body text-xs text-section-dark-foreground/70">
             © {new Date().getFullYear()} Esmeralda Desarrollos. Todos los derechos reservados.
           </p>
