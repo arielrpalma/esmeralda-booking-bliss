@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     q: "¿Aceptan factura A?",
-    a: "Sí, emitimos factura A o B en el momento, con todos los datos fiscales de tu empresa. Somos alojamiento habitual para empresas y viajantes en Marcos Juárez que necesitan rendir gastos y descargar IVA.",
+    a: "Sí, emitimos factura A o B con los datos fiscales de tu empresa y la enviamos por email una vez acreditado el pago. Somos alojamiento habitual para empresas y viajantes en Marcos Juárez que necesitan rendir gastos y descargar IVA.",
   },
   {
     q: "¿Se puede hacer el check-in las 24 horas?",
@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     q: "¿Emiten factura para empresas o viajantes?",
-    a: "Sí, emitimos factura A o B en el momento. Somos una opción habitual como apart con factura en Marcos Juárez para empresas que envían viajantes y equipos de trabajo.",
+    a: "Sí, emitimos factura A o B y la enviamos por email una vez acreditado el pago. Somos una opción habitual como apart con factura en Marcos Juárez para empresas que envían viajantes y equipos de trabajo.",
   },
   {
     q: "¿Aceptan mascotas?",

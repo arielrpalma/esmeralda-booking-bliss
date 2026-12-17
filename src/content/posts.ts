@@ -488,7 +488,7 @@ export const posts: BlogPost[] = [
       { type: "plink", before: "Esmeralda Apart es un ", anchor: "alojamiento en Marcos Juárez", to: "/", after: " con check-in 24 h, cochera y reserva directa sin comisiones." },
       { type: "h2", text: "Lo que un viajante necesita de verdad" },
       { type: "ul", items: [
-        "Factura A o B emitida en el momento para rendir gastos.",
+        "Factura A o B para rendir gastos, enviada por email una vez acreditado el pago.",
         "WiFi estable para videollamadas y sistemas de pedidos.",
         "Cochera o estacionamiento seguro para el auto con mercadería.",
         "Check-in y check-out flexibles según la agenda de visitas.",

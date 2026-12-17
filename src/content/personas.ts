@@ -15,6 +15,8 @@ export interface Benefit {
 }
 
 export interface Testimonial {
+  // Shown only once the owner confirms the quote comes from a real guest.
+  verified?: boolean;
   name: string;
   role: string;
   quote: string;
@@ -66,25 +68,25 @@ export const personas: Record<PersonaKey, PersonaConfig> = {
     whatsappMessage:
       "Hola, vengo por trabajo a Marcos Juárez y necesito disponibilidad en Esmeralda Apart. ¿Pueden confirmarme precio y factura?",
     benefits: [
-      { icon: FileText, title: "Factura A o B en el momento", text: "Listo para rendir gastos. Empresa o monotributista, sin trámites." },
-      { icon: Wifi, title: "WiFi de fibra para Zoom", text: "Banda ancha simétrica para videollamadas y trabajo remoto sin cortes." },
+      { icon: FileText, title: "Factura A o B", text: "Para empresas y particulares. La enviamos por email una vez acreditado el pago." },
+      { icon: Wifi, title: "WiFi para trabajar", text: "Conexión WiFi en cada departamento para videollamadas y trabajo remoto." },
       { icon: Clock, title: "Check-in 24 h sin esperas", text: "Acceso electrónico. Llegás de noche o de madrugada, entrás directo." },
-      { icon: Car, title: "Cochera incluida", text: "Estacionamiento privado bajo coordinación. Tu auto seguro toda la estadía." },
+      { icon: Car, title: "Cochera a coordinar", text: "Cochera privada previa coordinación y sujeta a disponibilidad." },
     ],
     testimonials: [
       { name: "Federico G.", role: "Viajante comercial · Rosario", quote: "Vengo cada 15 días. Llego a la 1 AM, entro solo, factura en la casilla al toque. Es lo más práctico que encontré." },
       { name: "Marina S.", role: "Gerente de zona · Buenos Aires", quote: "Reservé para todo el equipo. WiFi excelente, cochera asegurada y facturación impecable. Lo recomiendo a colegas." },
     ],
     faqs: [
-      { q: "¿Emiten factura A o B?", a: "Sí, factura A o B en el momento, a nombre de la empresa o personal. Sin recargos ni demoras." },
-      { q: "¿Hay tarifa corporativa por estadías largas?", a: "Sí. Estadías de 7+ noches o reservas recurrentes tienen tarifa preferencial. Coordinámoslo por WhatsApp." },
+      { q: "¿Emiten factura A o B?", a: "Sí, emitimos factura A o B para empresas y particulares. La enviamos por email una vez acreditado el pago; pasanos CUIT, razón social y condición frente al IVA." },
+      { q: "¿Cómo es la tarifa para estadías largas?", a: "La tarifa depende de las fechas y la duración. Para estadías largas o reservas recurrentes, escribinos por WhatsApp y te pasamos el valor." },
       { q: "¿Puedo llegar fuera del horario de check-in?", a: "Sí, el check-in es 24 h con acceso electrónico. Te enviamos las instrucciones antes de llegar." },
       { q: "¿La cochera está garantizada?", a: "La coordinamos previo a tu llegada según disponibilidad. Estacionar frente al Apart también es seguro." },
     ],
     seoTitle: "Apart para viajantes en Marcos Juárez · Factura A/B | Esmeralda Apart",
     seoDescription:
-      "Departamentos para viajantes en Marcos Juárez con factura A/B, WiFi de fibra, cochera y check-in 24 h. Tarifa corporativa disponible.",
-    keywords: "apart viajantes Marcos Juárez, hotel con factura Marcos Juárez, alojamiento corporativo Marcos Juárez",
+      "Departamentos para viajantes en Marcos Juárez con factura A/B, WiFi, cochera a coordinar y check-in 24 h. Reservá directo.",
+    keywords: "apart viajantes Marcos Juárez, apart con factura Marcos Juárez, alojamiento corporativo Marcos Juárez",
   },
 
   torneo: {
@@ -97,15 +99,15 @@ export const personas: Record<PersonaKey, PersonaConfig> = {
     eyebrow: "Para equipos y deportistas",
     title: "Tu base para el torneo en Marcos Juárez",
     subtitle:
-      "Vienen en grupo, juegan temprano y necesitan descansar bien. Departamentos amplios, cocheras seguras y a minutos de los predios deportivos.",
+      "Vienen en grupo, juegan temprano y necesitan descansar bien. Departamentos para hasta 4 personas, en el centro y con ingreso a cualquier hora.",
     heroImage: "/images/gallery3.jpg",
     whatsappMessage:
       "Hola, venimos a un torneo a Marcos Juárez. Somos un grupo y queremos consultar disponibilidad y tarifa.",
     benefits: [
       { icon: Users, title: "Espacios para grupos", text: "Departamentos para hasta 4 personas. Coordinamos varias unidades juntas." },
-      { icon: Bed, title: "Descanso real entre partidos", text: "Camas premium, blackout, AC frío/calor. Te despertás como nuevo." },
-      { icon: Car, title: "Cocheras seguras", text: "Estacionamiento privado para autos y combis. Equipamiento deportivo protegido." },
-      { icon: Clock, title: "Check-in y check-out flexibles", text: "Si tu partido es temprano o tarde, lo coordinamos. Sin penalidades absurdas." },
+      { icon: Bed, title: "Descanso real entre partidos", text: "Aire acondicionado frío/calor y un ambiente tranquilo para recuperar energías." },
+      { icon: Car, title: "Cochera a coordinar", text: "Cochera privada previa coordinación y sujeta a disponibilidad. También se puede estacionar frente al Apart." },
+      { icon: Clock, title: "Check-in 24 h", text: "Acceso electrónico: llegan a la hora que sea y entran directo." },
     ],
     testimonials: [
       { name: "DT Equipo Sub-17", role: "Visitante · Liga Cordobesa", quote: "Reservamos para todo el plantel. Cocheras, espacio para hidratación, y descanso real entre partidos. Volvemos seguro." },
@@ -113,14 +115,14 @@ export const personas: Record<PersonaKey, PersonaConfig> = {
     ],
     faqs: [
       { q: "¿Tienen capacidad para todo el equipo?", a: "Sí, coordinamos varias unidades para grupos. Decinos cuántas personas y te armamos la mejor combinación." },
-      { q: "¿Hay descuento por reservar varias unidades?", a: "Sí, ofrecemos tarifa grupal para reservas de 2 o más departamentos. Consultanos por WhatsApp." },
+      { q: "¿Cómo es la tarifa si reservamos varias unidades?", a: "Depende de las fechas y de la cantidad de departamentos. Escribinos por WhatsApp con el tamaño del grupo y te pasamos el valor." },
       { q: "¿Están cerca de los predios deportivos?", a: "Sí, en el centro de Marcos Juárez, a minutos de los clubes y polideportivos principales." },
-      { q: "¿Podemos hacer late check-out el día del partido?", a: "Sí, sujeto a disponibilidad. Avisanos al reservar y lo dejamos coordinado." },
+      { q: "¿Podemos hacer late check-out el día del partido?", a: "Depende de la disponibilidad de ese día. Consultanos al reservar." },
     ],
     seoTitle: "Alojamiento para torneos en Marcos Juárez | Esmeralda Apart",
     seoDescription:
-      "Departamentos para equipos y deportistas en torneos en Marcos Juárez. Grupos, cocheras seguras, descanso real y tarifa grupal.",
-    keywords: "alojamiento torneo Marcos Juárez, hotel para equipos Marcos Juárez, apart deportistas Marcos Juárez",
+      "Departamentos para equipos y deportistas en torneos en Marcos Juárez. Varias unidades para grupos, check-in 24 h y cochera a coordinar.",
+    keywords: "alojamiento torneo Marcos Juárez, alojamiento para equipos Marcos Juárez, apart deportistas Marcos Juárez",
   },
 
   ruta9: {
@@ -140,8 +142,8 @@ export const personas: Record<PersonaKey, PersonaConfig> = {
     benefits: [
       { icon: MapPinned, title: "A minutos de Au Ruta9", text: "Salís de la autopista y en pocos minutos ya estás descansando." },
       { icon: Clock, title: "Acceso 24 h sin recepción", text: "Llegás a las 3 AM o a las 11 PM, da igual. Entrás solo con tu código." },
-      { icon: Car, title: "Estacionamiento seguro", text: "Cochera privada bajo coordinación. Tu auto y carga, tranquilos." },
-      { icon: ShieldCheck, title: "Ideal para 1 noche", text: "Tarifa pensada para parada de paso. Sin mínimos de estadía absurdos." },
+      { icon: Car, title: "Cochera a coordinar", text: "Cochera privada previa coordinación y sujeta a disponibilidad." },
+      { icon: ShieldCheck, title: "Ideal para 1 noche", text: "Podés reservar una sola noche para cortar el viaje y seguir al día siguiente." },
     ],
     testimonials: [
       { name: "Carlos M.", role: "Camionero · Tucumán-Buenos Aires", quote: "Hago este tramo seguido. Encontré mi parada fija. Llego, duermo, sigo. Sin vueltas." },
@@ -149,14 +151,14 @@ export const personas: Record<PersonaKey, PersonaConfig> = {
     ],
     faqs: [
       { q: "¿A qué distancia están de la Au Ruta9?", a: "A pocos minutos del acceso a Marcos Juárez desde la autopista. Te pasamos la ubicación exacta al confirmar." },
-      { q: "¿Puedo reservar solo 1 noche?", a: "Sí, especialmente para parada de paso. Sin recargos por estadía corta." },
+      { q: "¿Puedo reservar solo 1 noche?", a: "Sí, podés reservar una sola noche para cortar el viaje." },
       { q: "¿Hay alguien si llego de madrugada?", a: "El check-in es 100% electrónico. Recibís un código y entrás solo, a cualquier hora." },
       { q: "¿Dónde dejo el auto?", a: "Coordinamos cochera privada según disponibilidad. Frente al Apart también es zona muy segura." },
     ],
-    seoTitle: "Hotel sobre Ruta 9 en Marcos Juárez · Parada 24 h | Esmeralda Apart",
+    seoTitle: "Apart sobre Ruta 9 en Marcos Juárez · Parada 24 h | Esmeralda Apart",
     seoDescription:
-      "Departamentos a minutos de la Au Ruta9 en Marcos Juárez. Check-in 24 h, estacionamiento seguro y tarifa para 1 noche. Ideal para parar en el viaje.",
-    keywords: "hotel ruta 9 Marcos Juárez, parada ruta 9 Córdoba, alojamiento autopista 9, dormir en Marcos Juárez de paso",
+      "Departamentos a minutos de la Au Ruta9 en Marcos Juárez. Check-in 24 h, cochera a coordinar y estadías de 1 noche. Ideal para parar en el viaje.",
+    keywords: "apart ruta 9 Marcos Juárez, parada ruta 9 Córdoba, alojamiento autopista 9, dormir en Marcos Juárez de paso",
   },
 
   familia: {

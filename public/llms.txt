@@ -10,8 +10,8 @@ Las reservas directas se realizan desde una barra flotante fija en la parte infe
 
 ## Landings por motivo de viaje
 
-- [Alojamiento para viajantes y empresas](/alojamiento/trabajo): Factura A/B, WiFi de fibra, cochera y check-in 24 h para viajes corporativos.
-- [Alojamiento para torneos y equipos deportivos](/alojamiento/torneo): Departamentos amplios, cocheras seguras y tarifa grupal para equipos visitantes.
+- [Alojamiento para viajantes y empresas](/alojamiento/trabajo): Factura A/B, WiFi, cochera a coordinar y check-in 24 h para viajes corporativos.
+- [Alojamiento para torneos y equipos deportivos](/alojamiento/torneo): Varias unidades para grupos, check-in 24 h y cochera a coordinar para equipos visitantes.
 - [Parada sobre Au Ruta9](/alojamiento/ruta-9): Estadías de 1 noche con acceso 24 h para viajeros de paso por la autopista.
 - [Departamento para visitar familia](/alojamiento/familia): Espacio propio, cocina equipada y política pet friendly para visitas familiares.
 

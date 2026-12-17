@@ -46,7 +46,9 @@ const PersonaLanding = ({ config }: Props) => {
     })),
   };
 
-  const scrollToBooking = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  // Open the floating booking bar's date picker (shared booking CTA event).
+  const openBooking = () => window.dispatchEvent(new Event("motoviajeros:open-booking"));
+  const testimonials = config.testimonials.filter((t) => t.verified);
 
   return (
     <div className="min-h-screen bg-background pb-24">
@@ -107,10 +109,10 @@ const PersonaLanding = ({ config }: Props) => {
 
             <div className="flex flex-col sm:flex-row gap-3">
               <button
-                onClick={scrollToBooking}
+                onClick={openBooking}
                 className="bg-primary hover:bg-primary/90 text-primary-foreground px-7 py-3.5 rounded-lg font-body font-semibold text-sm tracking-wider uppercase shadow-xl transition-all"
               >
-                Reservar ahora
+                Ver disponibilidad
               </button>
               <a
                 href={wa}
@@ -164,6 +166,7 @@ const PersonaLanding = ({ config }: Props) => {
       </section>
 
       {/* Testimonials */}
+      {testimonials.length > 0 && (
       <section className="py-20 px-6 bg-background">
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-12">
@@ -175,7 +178,7 @@ const PersonaLanding = ({ config }: Props) => {
             </h2>
           </div>
           <div className="grid md:grid-cols-2 gap-6">
-            {config.testimonials.map((t) => (
+            {testimonials.map((t) => (
               <div
                 key={t.name}
                 className="bg-card border border-border rounded-2xl p-6 md:p-8 shadow-sm"
@@ -191,6 +194,7 @@ const PersonaLanding = ({ config }: Props) => {
           </div>
         </div>
       </section>
+      )}
 
       {/* FAQ */}
       <section className="py-20 px-6 bg-secondary/40">
@@ -272,7 +276,7 @@ const PersonaLanding = ({ config }: Props) => {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
-              onClick={scrollToBooking}
+              onClick={openBooking}
               className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 rounded-lg font-body font-semibold text-sm tracking-wider uppercase shadow-xl transition-all inline-flex items-center justify-center gap-2"
             >
               Consultar disponibilidad <ArrowRight size={16} />
