@@ -23,11 +23,12 @@ export type Database = {
           payer_email: string | null
           payer_name: string | null
           payment_method_id: string | null
-          raw: Json
+          raw: NonNullable<Json>
           status: string
           status_detail: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -36,7 +37,7 @@ export type Database = {
           payer_email?: string | null
           payer_name?: string | null
           payment_method_id?: string | null
-          raw: Json
+          raw: NonNullable<Json>
           status: string
           status_detail?: string | null
           updated_at?: string
@@ -49,7 +50,7 @@ export type Database = {
           payer_email?: string | null
           payer_name?: string | null
           payment_method_id?: string | null
-          raw?: Json
+          raw?: NonNullable<Json>
           status?: string
           status_detail?: string | null
           updated_at?: string
