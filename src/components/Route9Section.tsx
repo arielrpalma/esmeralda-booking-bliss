@@ -19,8 +19,9 @@ const Route9Section = () => {
           </h2>
           <p className="text-section-dark-foreground/75 font-body leading-relaxed mb-7">
             Descansá hoy, seguí viaje mañana. A pocos minutos del acceso a Au Ruta9,
-            con cochera privada, check-in 24 h y todo lo que necesitás para parar tranquilo
-            entre Buenos Aires, Rosario, Córdoba o el NOA.
+            con cochera privada a coordinar, check-in 24 h y todo lo que necesitás para cortar
+            el viaje entre Buenos Aires, Rosario, Córdoba, el norte argentino, Cuyo o Chile —
+            tanto a la ida como al regreso, incluso viajando desde Uruguay.
           </p>
 
           <ul className="space-y-3 mb-6">

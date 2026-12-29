@@ -7,7 +7,8 @@ import { whatsappLink, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 import { trackWhatsAppClick } from "@/lib/analytics";
 
 
-const faqs = [
+// Exported so the payment-corridor rules can be tested without rendering the page.
+export const faqs = [
   {
     q: "¿Para cuántas personas es el departamento?",
     a: "Cada departamento recibe hasta 4 personas. Los menores de 1 a 3 años y los bebés menores de 1 año no ocupan plaza, siempre que no necesiten cama adicional. Elegí la cantidad de huéspedes en la barra de disponibilidad de esta web.",
@@ -32,6 +33,10 @@ const faqs = [
   {
     q: "¿Aceptan factura A?",
     a: "Sí, emitimos factura A o B con los datos fiscales de tu empresa y la enviamos por email una vez acreditado el pago. Somos alojamiento habitual para empresas y viajantes en Marcos Juárez que necesitan rendir gastos y descargar IVA.",
+  },
+  {
+    q: "¿Aceptan pagos desde Uruguay o en pesos uruguayos?",
+    a: "Sí. Si viajás desde Uruguay, podés abonar en pesos uruguayos con Prex Uruguay. Escribinos por WhatsApp y coordinamos el pago.",
   },
   {
     q: "¿Se puede hacer el check-in las 24 horas?",

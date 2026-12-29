@@ -135,10 +135,10 @@ export const personas: Record<PersonaKey, PersonaConfig> = {
     eyebrow: "Parada estratégica · Au Ruta9",
     title: "Tu parada cómoda sobre la Au Ruta9",
     subtitle:
-      "A pocos minutos de la autopista. Llegás a la hora que sea, descansás bien y al amanecer seguís viaje. Sin recepción, sin trámites.",
+      "A pocos minutos de la autopista. Una parada pensada para viajeros de paso —desde Uruguay o en ruta hacia/desde el norte argentino, Cuyo o Chile—. Llegás a la hora que sea, descansás bien y al amanecer seguís viaje. Sin recepción, sin trámites.",
     heroImage: "/images/hero.jpg",
     whatsappMessage:
-      "Hola, estoy viajando por la Au Ruta9 y necesito 1 noche en Esmeralda Apart. ¿Tienen disponibilidad?",
+      "Hola, estoy viajando por la Au Ruta9 y necesito 1 noche en Esmeralda Apart (ida/regreso). ¿Tienen disponibilidad?",
     benefits: [
       { icon: MapPinned, title: "A minutos de Au Ruta9", text: "Salís de la autopista y en pocos minutos ya estás descansando." },
       { icon: Clock, title: "Acceso 24 h sin recepción", text: "Llegás a las 3 AM o a las 11 PM, da igual. Entrás solo con tu código." },
@@ -154,6 +154,7 @@ export const personas: Record<PersonaKey, PersonaConfig> = {
       { q: "¿Puedo reservar solo 1 noche?", a: "Sí, podés reservar una sola noche para cortar el viaje." },
       { q: "¿Hay alguien si llego de madrugada?", a: "El check-in es 100% electrónico. Recibís un código y entrás solo, a cualquier hora." },
       { q: "¿Dónde dejo el auto?", a: "Coordinamos cochera privada según disponibilidad. Frente al Apart también es zona muy segura." },
+      { q: "¿Puedo pagar desde Uruguay o en pesos uruguayos?", a: "Sí, aceptamos pagos en pesos uruguayos con Prex Uruguay. Escribinos por WhatsApp antes de confirmar para coordinar el pago." },
     ],
     seoTitle: "Apart sobre Ruta 9 en Marcos Juárez · Parada 24 h | Esmeralda Apart",
     seoDescription:
